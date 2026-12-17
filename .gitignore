@@ -30,3 +30,7 @@ supabase/03_test_roles.sql
 *.sqlite
 *.sqlite3
 app/src/main/assets/*.csv
+
+# APK générés
+apk/
+*.apk
