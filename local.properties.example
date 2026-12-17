@@ -1,0 +1,8 @@
+# Copier ce fichier en « local.properties » puis remplir les valeurs.
+# local.properties n'est jamais envoyé sur GitHub.
+
+sdk.dir=C\:\\Users\\VOUS\\AppData\\Local\\Android\\Sdk
+
+# Supabase > Project Settings > API
+SUPABASE_URL=https://VOTRE_PROJET.supabase.co
+SUPABASE_KEY=VOTRE_CLE_PUBLIQUE_PUBLISHABLE

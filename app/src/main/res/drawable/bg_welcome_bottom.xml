@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="300dp"
+    android:viewportWidth="360"
+    android:viewportHeight="300">
+    <path
+        android:fillColor="@color/wave_mid"
+        android:pathData="M0,60 C70,20 140,90 220,55 C280,30 320,40 360,30 L360,300 L0,300 Z" />
+    <path
+        android:fillColor="@color/gradient_start"
+        android:pathData="M0,110 C80,70 150,140 230,100 C290,72 330,85 360,78 L360,300 L0,300 Z" />
+    <path
+        android:fillColor="@color/gradient_end"
+        android:pathData="M0,170 C90,130 160,200 250,160 C300,140 335,150 360,145 L360,300 L0,300 Z" />
+</vector>

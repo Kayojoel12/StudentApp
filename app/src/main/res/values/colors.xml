@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Couleurs principales -->
+    <color name="royal_blue">#079B78</color>
+    <color name="royal_blue_dark">#087A62</color>
+    <color name="royal_blue_soft">#EAF7F1</color>
+
+    <!-- Arrière-plans -->
+    <color name="surface_bg">#F7FBF9</color>
+    <color name="white">#FFFFFF</color>
+    <color name="field_bg">#F0F8F4</color>
+
+    <!-- Textes -->
+    <color name="text_primary">#173D35</color>
+    <color name="text_secondary">#71877F</color>
+
+    <!-- Bordures -->
+    <color name="border_subtle">#DCEBE4</color>
+
+    <!-- Matières et statuts -->
+    <color name="green_soft">#E1F5EA</color>
+    <color name="green_icon">#079B78</color>
+
+    <color name="amber_soft">#FFF4DB</color>
+    <color name="amber_icon">#D97706</color>
+
+    <color name="purple_soft">#F3E8FF</color>
+    <color name="purple_icon">#7C3AED</color>
+
+    <color name="red_soft">#FEE2E2</color>
+    <color name="red_icon">#DC2626</color>
+
+    <!-- Navigation footer -->
+    <color name="nav_selected">#079B78</color>
+    <color name="nav_unselected">#91A59D</color>
+
+    <!-- Design v2 -->
+    <color name="blue_soft">#E4F0FF</color>
+    <color name="blue_icon">#2F80ED</color>
+    <color name="teal_soft">#DDF5F0</color>
+    <color name="teal_icon">#0EA5A0</color>
+    <color name="gradient_start">#16C79A</color>
+    <color name="gradient_end">#078A6C</color>
+    <color name="wave_light">#E3F6EE</color>
+    <color name="wave_mid">#CFEFE2</color>
+    <color name="glass_white">#33FFFFFF</color>
+    <color name="divider">#EDF4F1</color>
+
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <!--
+        Les écrans utilisent une palette claire codée dans les layouts :
+        le thème nuit reprend donc le thème clair (défini dans values/themes.xml)
+        pour éviter des textes illisibles sur fond sombre.
+    -->
+</resources>
