@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group
+        android:id="@+id/groupMain"
+        android:checkableBehavior="single">
+        <item
+            android:id="@+id/drawer_home"
+            android:icon="@drawable/ic_home_ui"
+            android:title="Accueil" />
+        <item
+            android:id="@+id/drawer_timetable"
+            android:icon="@drawable/ic_event"
+            android:title="Mon Emploi du Temps" />
+        <item
+            android:id="@+id/drawer_grades"
+            android:icon="@drawable/ic_bar_chart"
+            android:title="Mes Notes" />
+        <item
+            android:id="@+id/drawer_absences"
+            android:icon="@drawable/ic_check_circle"
+            android:title="Mes Absences" />
+        <item
+            android:id="@+id/drawer_courses"
+            android:icon="@drawable/ic_menu_book"
+            android:title="Mes Cours" />
+        <item
+            android:id="@+id/drawer_tasks"
+            android:icon="@drawable/ic_task"
+            android:title="Mes Tâches" />
+        <item
+            android:id="@+id/drawer_notifications"
+            android:icon="@drawable/ic_bell"
+            android:title="Notifications" />
+    </group>
+    <group android:id="@+id/groupAccount">
+        <item
+            android:id="@+id/drawer_logout"
+            android:icon="@drawable/ic_logout"
+            android:title="Déconnexion" />
+    </group>
+</menu>

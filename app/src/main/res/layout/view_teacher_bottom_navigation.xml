@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/teacherBottomNavigation"
+    android:layout_width="match_parent"
+    android:layout_height="76dp"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="0dp"
+    app:cardElevation="10dp"
+    app:strokeWidth="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:weightSum="5">
+
+        <TextView
+            android:id="@+id/navTeacherHome"
+            style="@style/TeacherNavigationItem"
+            android:text="⌂&#10;Accueil"
+            android:textColor="@color/royal_blue_dark"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/navTeacherStudents"
+            style="@style/TeacherNavigationItem"
+            android:text="♙&#10;Étudiants"/>
+
+        <TextView
+            android:id="@+id/navTeacherCourses"
+            style="@style/TeacherNavigationItem"
+            android:text="▤&#10;Cours"/>
+
+        <TextView
+            android:id="@+id/navTeacherAttendance"
+            style="@style/TeacherNavigationItem"
+            android:text="✓&#10;Présences"/>
+
+        <TextView
+            android:id="@+id/navTeacherProfile"
+            style="@style/TeacherNavigationItem"
+            android:text="♙&#10;Profil"/>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

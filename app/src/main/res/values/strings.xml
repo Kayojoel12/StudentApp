@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">StudentApp</string>
+
+    <!-- Matières -->
+    <string-array name="subjects">
+        <item>Programmation Java</item>
+        <item>Génie logiciel</item>
+        <item>Bases de données</item>
+        <item>Développement Android</item>
+        <item>Réseaux informatiques</item>
+        <item>Analyse des données</item>
+        <item>Intelligence artificielle</item>
+        <item>Mathématiques</item>
+    </string-array>
+
+    <!-- Semestres -->
+    <string-array name="semesters">
+        <item>Semestre 1</item>
+        <item>Semestre 2</item>
+        <item>Semestre 3</item>
+        <item>Semestre 4</item>
+        <item>Semestre 5</item>
+        <item>Semestre 6</item>
+    </string-array>
+
+    <!-- Navigation -->
+    <string name="retour">Retour</string>
+    <string name="mes_notes">Mes notes</string>
+    <string name="rechercher">Rechercher</string>
+
+    <!-- Notes -->
+    <string name="semestre_1">Semestre 1</string>
+    <string name="semestre_2">Semestre 2</string>
+    <string name="moyenne_generale">MOYENNE GÉNÉRALE</string>
+    <string name="note_moyenne">15.8</string>
+    <string name="sur_20">/20</string>
+    <string name="moyenne_semestre">Votre moyenne du semestre</string>
+    <string name="detail_matieres">Détail des matières</string>
+
+    <string name="mathematiques">Mathématiques</string>
+    <string name="note_mathematiques">16.5 /20</string>
+
+    <string name="informatique">Informatique</string>
+    <string name="note_informatique">17.0 /20</string>
+
+    <string name="physique_chimie">Physique-Chimie</string>
+    <string name="note_physique_chimie">14.0 /20</string>
+
+    <string name="francais">Français</string>
+    <string name="note_francais">15.5 /20</string>
+
+    <!-- Emploi du temps -->
+    <string name="emploi_du_temps">Emploi du temps</string>
+    <string name="calendrier">Calendrier</string>
+
+    <string name="jour_lun">Lun</string>
+    <string name="jour_mar">Mar</string>
+    <string name="jour_mer">Mer</string>
+    <string name="jour_jeu">Jeu</string>
+    <string name="jour_ven">Ven</string>
+
+    <string name="matiere_mathematiques">Mathématiques</string>
+    <string name="matiere_informatique">Informatique</string>
+    <string name="matiere_physique_chimie">Physique-Chimie</string>
+    <string name="matiere_francais">Français</string>
+
+    <string name="heure_math">08:00 – 10:00</string>
+    <string name="heure_info">10:00 – 12:00</string>
+    <string name="heure_physique">14:00 – 16:00</string>
+    <string name="heure_francais">16:00 – 18:00</string>
+
+    <string name="salle_b101">Salle B101</string>
+    <string name="salle_b102">Salle B102</string>
+    <string name="salle_a205">Salle A205</string>
+    <string name="salle_b103">Salle B103</string>
+    <string name="cours">Cours</string>
+
+</resources>

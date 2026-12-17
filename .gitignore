@@ -1,0 +1,32 @@
+# ---- Android / Gradle ----
+*.iml
+.gradle/
+/build/
+app/build/
+/captures
+.externalNativeBuild
+.cxx
+.kotlin/
+.DS_Store
+
+# ---- IDE ----
+.idea/
+
+# ---- Données sensibles (ne jamais committer) ----
+local.properties
+*.keystore
+*.jks
+google-services.json
+.env
+.env.*
+supabase/.temp/
+supabase/*.local.*
+supabase/03_test_roles.sql
+
+# ---- Bases de données locales ----
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+app/src/main/assets/*.csv

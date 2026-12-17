@@ -1,0 +1,143 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Thème principal StudentApp.
+        Les écrans sont conçus en mode clair : on force donc Material3 Light
+        (y compris en mode nuit) pour garder une interface cohérente.
+    -->
+    <style name="Base.Theme.StudentApp" parent="Theme.Material3.Light.NoActionBar">
+
+        <!-- Couleurs de marque -->
+        <item name="colorPrimary">@color/royal_blue</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/royal_blue_soft</item>
+        <item name="colorOnPrimaryContainer">@color/royal_blue_dark</item>
+        <item name="colorPrimaryDark">@color/royal_blue_dark</item>
+
+        <item name="colorSecondary">@color/royal_blue_dark</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/green_soft</item>
+        <item name="colorOnSecondaryContainer">@color/text_primary</item>
+
+        <item name="colorTertiary">@color/amber_icon</item>
+        <item name="colorTertiaryContainer">@color/amber_soft</item>
+
+        <item name="colorError">@color/red_icon</item>
+        <item name="colorErrorContainer">@color/red_soft</item>
+
+        <!-- Surfaces : pas de teinte grise/violette Material3 -->
+        <item name="android:colorBackground">@color/surface_bg</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceVariant">@color/field_bg</item>
+        <item name="colorSurfaceContainerLowest">@color/white</item>
+        <item name="colorSurfaceContainerLow">@color/white</item>
+        <item name="colorSurfaceContainer">@color/white</item>
+        <item name="colorSurfaceContainerHigh">@color/white</item>
+        <item name="colorSurfaceContainerHighest">@color/field_bg</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="colorOutline">@color/border_subtle</item>
+        <item name="colorOutlineVariant">@color/border_subtle</item>
+        <item name="colorControlActivated">@color/royal_blue</item>
+        <item name="colorControlHighlight">#1F079B78</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
+        <item name="android:textColorHighlight">#40079B78</item>
+        <item name="android:textColorLink">@color/royal_blue</item>
+
+        <!-- Fenêtre & barres système (edge-to-edge géré dans StudentApp) -->
+        <item name="android:windowBackground">@color/surface_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+
+        <!-- Formes arrondies cohérentes -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.StudentApp.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.StudentApp.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.StudentApp.Large</item>
+
+        <!-- Composants par défaut -->
+        <item name="materialButtonStyle">@style/Widget.StudentApp.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.StudentApp.Card</item>
+        <item name="textInputStyle">@style/Widget.StudentApp.TextInputLayout</item>
+        <item name="bottomNavigationStyle">@style/Widget.StudentApp.BottomNavigation</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.StudentApp.Dialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.StudentApp.Dialog</item>
+        <item name="snackbarStyle">@style/Widget.StudentApp.Snackbar</item>
+    </style>
+
+    <style name="Theme.StudentApp" parent="Base.Theme.StudentApp" />
+
+    <!-- Formes -->
+    <style name="ShapeAppearance.StudentApp.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.StudentApp.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">18dp</item>
+    </style>
+
+    <style name="ShapeAppearance.StudentApp.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <!-- Boutons -->
+    <style name="Widget.StudentApp.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <!-- Cartes : blanches, fine bordure, sans teinte -->
+    <style name="Widget.StudentApp.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="cardCornerRadius">18dp</item>
+        <item name="cardElevation">2dp</item>
+    </style>
+
+    <!-- Champs de saisie -->
+    <style name="Widget.StudentApp.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/royal_blue</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="hintTextColor">@color/royal_blue</item>
+        <item name="endIconTint">@color/royal_blue</item>
+        <item name="startIconTint">@color/text_secondary</item>
+    </style>
+
+    <!-- Barre de navigation étudiante -->
+    <style name="Widget.StudentApp.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/white</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.StudentApp.BottomNavigation.Indicator</item>
+        <item name="itemIconTint">@color/bottom_nav_selector</item>
+        <item name="itemTextColor">@color/bottom_nav_selector</item>
+        <item name="elevation">8dp</item>
+    </style>
+
+    <style name="Widget.StudentApp.BottomNavigation.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/royal_blue_soft</item>
+    </style>
+
+    <!-- Boîtes de dialogue -->
+    <style name="ThemeOverlay.StudentApp.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/royal_blue</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorSurfaceContainerHigh">@color/white</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.StudentApp.Large</item>
+    </style>
+
+    <style name="Widget.StudentApp.Snackbar" parent="Widget.Material3.Snackbar">
+        <item name="backgroundTint">@color/text_primary</item>
+    </style>
+
+</resources>
