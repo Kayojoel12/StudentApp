@@ -19,6 +19,8 @@ import com.google.android.material.datepicker.MaterialDatePicker
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.query.Order
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -54,6 +56,7 @@ class TeacherAttendanceActivity : TeacherBaseActivity() {
     private var selectedDate: LocalDate = LocalDate.now()
     private val statuses = mutableMapOf<String, String>()
     private var alreadySaved = false
+    private var loadJob: Job? = null
 
     private lateinit var subjectField: AutoCompleteTextView
     private lateinit var dateButton: MaterialButton
@@ -125,17 +128,29 @@ class TeacherAttendanceActivity : TeacherBaseActivity() {
     /** Pré-remplit avec l'appel déjà enregistré pour cette matière et cette date. */
     private fun loadExisting() {
         val subject = selectedSubject ?: return
-        lifecycleScope.launch {
+        // Une nouvelle matière/date annule la lecture précédente encore en cours
+        loadJob?.cancel()
+        fab.hide()
+        loadJob = lifecycleScope.launch {
             setLoading(true)
-            val existing = runCatching {
+            val result = runCatching {
                 SupabaseClient.client.from("attendance").select {
                     filter {
                         eq("subject_id", subject.id)
                         eq("attendance_date", selectedDate.toString())
                     }
                 }.decodeList<ExistingAttendance>()
-            }.getOrDefault(emptyList())
+            }
+            ensureActive()
             setLoading(false)
+
+            // Sans l'appel existant, enregistrer effacerait les vraies absences
+            val existing = result.getOrElse { error ->
+                content.removeAllViews()
+                summary.text = ""
+                addEmptyState(R.drawable.ic_error_circle, "Chargement impossible", friendlyError(error))
+                return@launch
+            }
 
             statuses.clear()
             students.forEach { statuses[it.id] = "present" }

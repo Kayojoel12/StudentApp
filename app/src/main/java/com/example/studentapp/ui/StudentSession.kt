@@ -47,7 +47,7 @@ object StudentSession {
             degree = degree,
             level = level,
             matricule = matricule,
-            absencesCount = entity?.absencesCount ?: 2
+            absencesCount = entity?.absencesCount ?: 0
         )
     }
 }

@@ -660,7 +660,7 @@ class AdminDashboardActivity : AppCompatActivity() {
     private fun confirmLogout() {
         confirm("Se déconnecter ?", "Vous quitterez l'espace administrateur.") {
             lifecycleScope.launch {
-                runCatching { SupabaseClient.client.auth.signOut() }
+                SupabaseClient.signOut()
                 startActivity(
                     Intent(this@AdminDashboardActivity, LoginActivity::class.java).apply {
                         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

@@ -241,7 +241,7 @@ class TeacherProfileActivity : TeacherBaseActivity() {
             .setNegativeButton("Annuler", null)
             .setPositiveButton("Déconnexion") { _, _ ->
                 lifecycleScope.launch {
-                    runCatching { SupabaseClient.client.auth.signOut() }
+                    SupabaseClient.signOut()
                     startActivity(Intent(this@TeacherProfileActivity, LoginActivity::class.java).apply {
                         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     })

@@ -19,6 +19,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.studentapp.data.PasswordHasher
+import com.example.studentapp.data.StudentDao
 import com.example.studentapp.data.StudentDatabase
 import com.example.studentapp.data.StudentEntity
 import com.example.studentapp.data.UserProfile
@@ -30,6 +31,8 @@ import io.github.jan.supabase.postgrest.from
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 
 class LoginActivity : AppCompatActivity() {
 
@@ -213,6 +216,41 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
+    // ================= COMPTE CRÉÉ HORS LIGNE =================
+
+    /**
+     * Crée sur Supabase un compte inscrit sans connexion sur ce téléphone.
+     * Renvoie false si ce n'est pas le cas (ou si le mot de passe est faux).
+     */
+    private suspend fun syncOfflineAccount(
+        dao: StudentDao,
+        email: String,
+        password: String
+    ): Boolean {
+        val local = withContext(Dispatchers.IO) { dao.getStudentByEmail(email) }
+        if (local == null || local.isSynced || !local.passwordHashed) return false
+
+        val valid = withContext(Dispatchers.Default) {
+            PasswordHasher.verify(password, local.password)
+        }
+        if (!valid) return false
+
+        SupabaseClient.client.auth.signUpWith(Email) {
+            this.email = email
+            this.password = password
+            data = buildJsonObject { put("full_name", local.fullName) }
+        }
+        withContext(Dispatchers.IO) {
+            dao.updateStudent(
+                local.copy(
+                    isSynced = true,
+                    supabaseId = SupabaseClient.client.auth.currentUserOrNull()?.id
+                )
+            )
+        }
+        return true
+    }
+
     // ================= INITIALISATION =================
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -362,9 +400,14 @@ class LoginActivity : AppCompatActivity() {
 
                     try {
 
-                        SupabaseClient.client.auth.signInWith(Email) {
-                            this.email = email
-                            this.password = password
+                        try {
+                            SupabaseClient.client.auth.signInWith(Email) {
+                                this.email = email
+                                this.password = password
+                            }
+                        } catch (e: RestException) {
+                            // Compte créé hors ligne, pas encore sur le serveur
+                            if (!syncOfflineAccount(dao, email, password)) throw e
                         }
 
                     } catch (e: RestException) {
@@ -399,7 +442,7 @@ class LoginActivity : AppCompatActivity() {
                         .currentUserOrNull()
                         ?.id
                         ?: throw Exception(
-                            "Utilisateur introuvable après connexion."
+                            "Compte synchronisé. Confirmez votre e-mail puis connectez-vous."
                         )
 
                     // ================= RÉCUPÉRATION DU PROFIL =================
@@ -534,12 +577,9 @@ class LoginActivity : AppCompatActivity() {
                             val existing =
                                 dao.getStudentByEmail(email)
 
-                            val hashedPassword =
-                                if (existing?.passwordHashed == true) {
-                                    existing.password
-                                } else {
-                                    PasswordHasher.hash(password)
-                                }
+                            // Toujours recalculé : le mot de passe a pu changer
+                            // sur le serveur depuis la dernière connexion.
+                            val hashedPassword = PasswordHasher.hash(password)
 
                             if (existing != null) {
 

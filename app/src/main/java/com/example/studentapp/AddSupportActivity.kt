@@ -15,7 +15,10 @@ import com.google.android.material.textfield.TextInputEditText
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.storage.storage
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import java.util.UUID
@@ -233,10 +236,11 @@ class AddSupportActivity : AppCompatActivity() {
                     SupabaseClient.client.auth.currentUserOrNull()?.id
                         ?: throw Exception("Session professeur expirée.")
 
-                val pdfBytes = contentResolver
-                    .openInputStream(pdfUri)
-                    ?.use { it.readBytes() }
-                    ?: throw Exception("Impossible de lire le PDF.")
+                val pdfBytes = withContext(Dispatchers.IO) {
+                    contentResolver
+                        .openInputStream(pdfUri)
+                        ?.use { it.readBytes() }
+                } ?: throw Exception("Impossible de lire le PDF.")
 
                 if (pdfBytes.isEmpty()) {
                     throw Exception("Le fichier PDF est vide.")
@@ -255,7 +259,8 @@ class AddSupportActivity : AppCompatActivity() {
                     .upload(filePath, pdfBytes)
 
                 // Enregistrement dans la table supports
-                SupabaseClient.client
+                try {
+                    SupabaseClient.client
                     .from("supports")
                     .insert(
                         SupportInsert(
@@ -268,6 +273,17 @@ class AddSupportActivity : AppCompatActivity() {
                             isPublished = true
                         )
                     )
+                } catch (e: Exception) {
+                    // Sans ligne dans la table, le PDF envoyé serait inaccessible
+                    withContext(NonCancellable) {
+                        runCatching {
+                            SupabaseClient.client.storage
+                                .from("course-supports")
+                                .delete(filePath)
+                        }
+                    }
+                    throw e
+                }
 
                 Toast.makeText(
                     this@AddSupportActivity,

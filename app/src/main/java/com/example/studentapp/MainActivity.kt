@@ -137,11 +137,14 @@ class MainActivity : AppCompatActivity() {
     fun openDrawer() = drawerLayout.openDrawer(GravityCompat.START)
 
     fun logout() {
-        startActivity(
-            Intent(this, LoginActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            }
-        )
+        lifecycleScope.launch {
+            SupabaseClient.signOut()
+            startActivity(
+                Intent(this@MainActivity, LoginActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                }
+            )
+        }
     }
 
     // ================= MENU LATÉRAL =================
@@ -162,6 +165,11 @@ class MainActivity : AppCompatActivity() {
             true
         }
 
+        refreshDrawerHeader()
+    }
+
+    /** Nom affiché dans le menu latéral (rappelé après modification du profil). */
+    fun refreshDrawerHeader() {
         val header = navView.getHeaderView(0)
         lifecycleScope.launch {
             val info = StudentSession.load(this@MainActivity)

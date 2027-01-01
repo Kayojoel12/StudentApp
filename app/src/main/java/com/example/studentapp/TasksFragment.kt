@@ -30,12 +30,25 @@ data class StudentTask(
 )
 
 /** Stockage local des tâches (SharedPreferences, format JSON). */
-class TaskStore(context: Context) {
+class TaskStore(context: Context, email: String) {
 
     private val prefs = context.getSharedPreferences("student_tasks", Context.MODE_PRIVATE)
+    private val key = "${LEGACY_KEY}_${email.trim().lowercase()}"
+
+    init {
+        // Ancienne version : une seule liste pour tout le téléphone.
+        // Le premier compte ouvert la récupère.
+        val legacy = prefs.getString(LEGACY_KEY, null)
+        if (legacy != null) {
+            prefs.edit().apply {
+                if (!prefs.contains(key)) putString(key, legacy)
+                remove(LEGACY_KEY)
+            }.apply()
+        }
+    }
 
     fun load(): MutableList<StudentTask> {
-        val raw = prefs.getString(KEY, null) ?: return defaults().also { save(it) }
+        val raw = prefs.getString(key, null) ?: return defaults().also { save(it) }
         return runCatching {
             val array = JSONArray(raw)
             MutableList(array.length()) { i ->
@@ -61,7 +74,7 @@ class TaskStore(context: Context) {
                     .put("status", t.status.name)
             )
         }
-        prefs.edit().putString(KEY, array.toString()).apply()
+        prefs.edit().putString(key, array.toString()).apply()
     }
 
     private fun defaults() = mutableListOf(
@@ -71,7 +84,7 @@ class TaskStore(context: Context) {
     )
 
     private companion object {
-        const val KEY = "tasks_json"
+        const val LEGACY_KEY = "tasks_json"
     }
 }
 
@@ -84,7 +97,10 @@ class TasksFragment : Fragment(R.layout.fragment_tasks) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        store = TaskStore(requireContext())
+        store = TaskStore(
+            requireContext(),
+            requireActivity().intent?.getStringExtra("USER_EMAIL").orEmpty()
+        )
         tasks = store.load()
 
         UiKit.header(

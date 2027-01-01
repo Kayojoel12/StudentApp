@@ -19,6 +19,7 @@ import com.example.studentapp.ui.UiKit
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.storage.storage
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -85,6 +86,8 @@ class CoursesFragment : Fragment(R.layout.fragment_courses) {
                     .decodeList<CourseSupport>()
 
                 displaySupports(supports)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 tvStatus?.text = "Impossible de charger les supports. Vérifiez votre connexion."
             } finally {
@@ -164,6 +167,8 @@ class CoursesFragment : Fragment(R.layout.fragment_courses) {
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 startActivity(Intent.createChooser(intent, "Ouvrir le support PDF"))
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Toast.makeText(
                     requireContext(),

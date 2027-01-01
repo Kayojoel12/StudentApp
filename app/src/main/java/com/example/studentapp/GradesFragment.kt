@@ -17,6 +17,7 @@ import com.example.studentapp.ui.StudentSession
 import com.example.studentapp.ui.UiKit
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.progressindicator.CircularProgressIndicator
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import java.util.Locale
 
@@ -91,6 +92,8 @@ class GradesFragment : Fragment(R.layout.fragment_grades) {
                 }
 
                 renderGradeRows(view.findViewById(R.id.gradesListContainer), grades)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Toast.makeText(
                     requireContext(),

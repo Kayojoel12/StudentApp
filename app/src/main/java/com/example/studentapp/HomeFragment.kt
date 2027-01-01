@@ -12,7 +12,9 @@ import android.widget.TextView
 import androidx.annotation.DrawableRes
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import com.example.studentapp.data.AbsenceSync
 import com.example.studentapp.data.StudentDatabase
+import com.example.studentapp.data.isLate
 import com.example.studentapp.data.StudentRepository
 import com.example.studentapp.ui.ScheduleData
 import com.example.studentapp.ui.StudentSession
@@ -100,7 +102,13 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             val info = StudentSession.load(requireActivity())
             view.findViewById<TextView>(R.id.tvWelcomeUser).text = "Bonjour, ${info.firstName} 👋"
             view.findViewById<TextView>(R.id.tvDegreeHome).text = "Étudiant en ${info.degree}"
-            view.findViewById<TextView>(R.id.tvHomeAbsences).text = info.absencesCount.toString()
+            view.findViewById<TextView>(R.id.tvHomeAbsences).text =
+                info.absencesCount.toString()
+            viewLifecycleOwner.lifecycleScope.launch {
+                val absences = AbsenceSync.load(requireContext().applicationContext, info.email)
+                view.findViewById<TextView>(R.id.tvHomeAbsences).text =
+                    absences.items.count { !it.isLate }.toString()
+            }
 
             val average = runCatching {
                 val repo = StudentRepository(StudentDatabase.getInstance(requireContext()).studentDao())

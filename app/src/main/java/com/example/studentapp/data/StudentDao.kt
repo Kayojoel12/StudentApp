@@ -5,6 +5,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import androidx.room.Update
 
 @Dao
@@ -81,13 +82,22 @@ interface StudentDao {
 
     // ABSENCES
 
+    @Query("DELETE FROM absences WHERE studentEmail = :email")
+    suspend fun deleteAbsencesForStudent(email: String)
+
+    @Transaction
+    suspend fun replaceAbsences(email: String, absences: List<AbsenceEntity>) {
+        deleteAbsencesForStudent(email)
+        insertAbsences(absences)
+    }
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAbsences(absences: List<AbsenceEntity>)
 
     @Query("""
         SELECT * FROM absences
         WHERE studentEmail = :email
-        ORDER BY id DESC
+        ORDER BY date DESC
     """)
     suspend fun getAbsencesForStudent(email: String): List<AbsenceEntity>
 }
